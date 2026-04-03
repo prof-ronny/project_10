@@ -30,6 +30,16 @@ class _RegistrationPageState extends State<RegistrationPage> {
     filter: {"#": RegExp(r'[0-9]')},
   );
 
+  final focusEmail = FocusNode();
+  final focusPassword = FocusNode();
+
+  void _submitForm() {
+    if (_formKey.currentState!.validate()) {
+      FocusScope.of(context).unfocus();
+      print('Valid form');
+    }
+  }
+
   final _formKey = GlobalKey<FormState>();
   @override
   Widget build(BuildContext context) {
@@ -43,6 +53,8 @@ class _RegistrationPageState extends State<RegistrationPage> {
             children: [
               TextFormField(
                 controller: nameController,
+                onFieldSubmitted: (_) =>
+                    FocusScope.of(context).requestFocus(focusEmail),
                 validator: (value) {
                   if (value == null || value.isEmpty) {
                     return 'Please enter your full name';
@@ -56,6 +68,9 @@ class _RegistrationPageState extends State<RegistrationPage> {
               SizedBox(height: 16),
               TextFormField(
                 controller: emailController,
+                focusNode: focusEmail,
+                onFieldSubmitted: (_) =>
+                    FocusScope.of(context).requestFocus(focusPassword),
                 validator: (value) {
                   if (value == null || value.isEmpty) {
                     return 'Please enter your email';
@@ -80,6 +95,9 @@ class _RegistrationPageState extends State<RegistrationPage> {
               ),
               SizedBox(height: 16),
               TextFormField(
+                controller: passwordController,
+                focusNode: focusPassword,
+                onFieldSubmitted: (_) => _submitForm(),
                 decoration: InputDecoration(
                   labelText: 'Password',
                 ),
